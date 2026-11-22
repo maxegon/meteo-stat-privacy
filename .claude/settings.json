@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f graphify-out/graph.json ] && graphify update . >/dev/null 2>&1 || true",
+            "command": "[ ! -f graphify-out/graph.json ] || graphify update . >> \"$HOME/.claude/solo1meteo-graphify-hook.log\" 2>&1",
             "async": true,
             "timeout": 300,
             "statusMessage": "Aggiorno il grafo graphify"
