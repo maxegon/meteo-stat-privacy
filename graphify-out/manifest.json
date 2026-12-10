@@ -12,8 +12,8 @@
     "semantic_hash": ""
   },
   "app.json": {
-    "mtime": 1795081263.000218,
-    "seen": 1796902945.904011,
+    "mtime": 1796903060.3113027,
+    "seen": 1796924678.441966,
     "ast_hash": "54a2cb28fae0181228dae21d9bf87954",
     "semantic_hash": ""
   },
@@ -36,9 +36,9 @@
     "semantic_hash": "33caa6d28d87fc7e637c033d0d7124b1"
   },
   "package.json": {
-    "mtime": 1794391068.6843686,
-    "seen": 1794392901.881243,
-    "ast_hash": "d437156760c2de4e6b5ccbee634a92d3",
+    "mtime": 1796924468.3318772,
+    "seen": 1796924678.441969,
+    "ast_hash": "9c2c851f656411ed50de0ce72f552c26",
     "semantic_hash": ""
   },
   "src/components/AlertSettingsModal.js": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/services/weatherAggregator.js": {
-    "mtime": 1792788166.4452467,
-    "seen": 1793703630.862972,
-    "ast_hash": "a9fd9c010227aae90b0871ba8a463eb8",
+    "mtime": 1796924559.817027,
+    "seen": 1796924678.441994,
+    "ast_hash": "52f88fad21b0b3d228a09f992df34973",
     "semantic_hash": ""
   },
   "src/services/weatherAlerts.js": {
@@ -489,6 +489,18 @@
     "mtime": 1793926024.9725616,
     "seen": 1794387434.3962922,
     "ast_hash": "ceda1e59c51aa36e72d922ca86123e92",
+    "semantic_hash": ""
+  },
+  ".github/workflows/test.yml": {
+    "mtime": 1796924482.7614994,
+    "seen": 1796924678.441962,
+    "ast_hash": "36f14934449b6ff06f83b81a1a1f66eb",
+    "semantic_hash": ""
+  },
+  "test/weatherAggregator.test.mjs": {
+    "mtime": 1796924549.823143,
+    "seen": 1796924678.4420009,
+    "ast_hash": "b47e3a884618f9fc257f2a356390bc2f",
     "semantic_hash": ""
   },
   "package-lock.json": {

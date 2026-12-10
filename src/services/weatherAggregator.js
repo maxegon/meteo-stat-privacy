@@ -99,8 +99,9 @@ export const hourKey = (t, utcOffsetSeconds = 0) => {
   return new Date(epoch + utcOffsetSeconds * 1000).toISOString().slice(0, 13);
 };
 
-/** Normalizza valori che alcuni provider mandano come frazione 0-1 invece di 0-100 */
-export const pct = v => { if (v == null || isNaN(v)) return null; return (v > 0 && v <= 1) ? v * 100 : v; };
+/** Percentuale valida o null. Il backend invia già tutto in scala 0-100:
+ * non riscalare, altrimenti un 1% reale diventa 100%. */
+export const pct = v => (v == null || isNaN(v)) ? null : v;
 
 /** Estrae la data "YYYY-MM-DD" da un timestamp ISO o spazio-separato */
 export function getDateStr(t) { return t.replace('T', ' ').slice(0, 10); }

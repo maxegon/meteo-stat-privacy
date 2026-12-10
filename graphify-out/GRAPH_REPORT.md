@@ -1,17 +1,17 @@
 # Graph Report - MeteoAggregator  (2026-12-10)
 
 ## Corpus Check
-- 59 files · ~52,663 words
+- 61 files · ~53,581 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .example 1)
 
 ## Summary
-- 407 nodes · 950 edges · 34 communities (14 shown, 20 thin omitted)
+- 431 nodes · 976 edges · 36 communities (16 shown, 20 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f8258611`
+- Built from commit: `6073e3b2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,9 @@
 - climateNormals.js
 - @sentry/react-native
 - @react-navigation/native
+- weatherAggregator.js
 - @react-navigation/material-top-tabs@^7.4.28
+- test.yml
 - @react-navigation/stack@^7.9.3
 - expo-web-browser
 - generate_snapshot.js
@@ -58,17 +60,17 @@
 5. `ForecastModal()` - 21 edges
 6. `@expo/vector-icons` - 20 edges
 7. `AnimatedGradientBg()` - 17 edges
-8. `react-native-safe-area-context` - 16 edges
-9. `expo` - 16 edges
+8. `expo` - 16 edges
+9. `react-native-safe-area-context` - 16 edges
 10. `AlertSettingsModal()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `App()` --calls--> `WeatherProvider()`  [EXTRACTED]
-  App.js → src/context/WeatherContext.js
 - `AppNavigator()` --calls--> `useTheme()`  [EXTRACTED]
   App.js → src/context/ThemeContext.js
 - `AppNavigator()` --calls--> `HomeScreen()`  [EXTRACTED]
   App.js → src/screens/HomeScreen.js
+- `AppNavigator()` --calls--> `InfoScreen()`  [EXTRACTED]
+  App.js → src/screens/InfoScreen.js
 - `AppNavigator()` --calls--> `MapScreen()`  [EXTRACTED]
   App.js → src/screens/MapScreen.js
 - `AppNavigator()` --calls--> `StatsScreen()`  [EXTRACTED]
@@ -77,27 +79,27 @@
 ## Import Cycles
 - None detected.
 
-## Communities (34 total, 20 thin omitted)
+## Communities (36 total, 20 thin omitted)
 
 ### Community 0 - "ForecastModal.js"
-Cohesion: 0.10
-Nodes (28): beaufortLabel(), DAYS_IT, fascia(), FASCIA_COLOR_DARK, FASCIA_COLOR_LIGHT, FASCIA_ICON, FASCIA_ORDER, ForecastModal() (+20 more)
+Cohesion: 0.11
+Nodes (26): beaufortLabel(), DAYS_IT, fascia(), FASCIA_COLOR_DARK, FASCIA_COLOR_LIGHT, FASCIA_ICON, FASCIA_ORDER, ForecastModal() (+18 more)
 
 ### Community 1 - "App.js"
-Cohesion: 0.10
-Nodes (29): App(), AppNavigator(), beforeBreadcrumb(), beforeSend(), scrubText(), scrubUrl(), Tab, TAB_ICONS (+21 more)
+Cohesion: 0.12
+Nodes (19): App(), AppNavigator(), beforeBreadcrumb(), beforeSend(), scrubText(), scrubUrl(), Tab, TAB_ICONS (+11 more)
 
 ### Community 2 - "Theming & Alerts UI"
 Cohesion: 0.09
-Nodes (39): @expo/vector-icons, react, react-native, styles, AlertsSheet(), styles, AnimatedGradientBg(), getSkyColors() (+31 more)
+Nodes (36): react-native-safe-area-context, AlertsSheet(), styles, AnimatedGradientBg(), getSkyColors(), styles, DeviceDiagnostics(), fmt() (+28 more)
 
 ### Community 3 - "Expo App Config"
 Cohesion: 0.04
 Nodes (45): backgroundColor, foregroundImage, adaptiveIcon, blockedPermissions, edgeToEdgeEnabled, package, projectId, expo (+37 more)
 
 ### Community 4 - "HomeScreen.js"
-Cohesion: 0.11
-Nodes (39): AlertsButton(), ProviderStatusBanner(), WeatherContext, WeatherProvider(), DAYS_IT, formatDate(), getFastPosition(), HomeScreen() (+31 more)
+Cohesion: 0.10
+Nodes (36): @expo/vector-icons, react, react-native, AlertsButton(), styles, styles, ProviderBadge(), styles (+28 more)
 
 ### Community 5 - "Alert Thresholds Settings"
 Cohesion: 0.15
@@ -120,12 +122,20 @@ Cohesion: 0.20
 Nodes (10): dependencies, axios@^1.16.1, expo-build-properties@~1.0.10, @expo/vector-icons@^15.0.3, expo-web-browser@~15.0.11, react@19.1.0, react-native@0.81.5, react-native-safe-area-context@~5.6.0 (+2 more)
 
 ### Community 13 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, android, ios, ios:clean, start, start:clean, web
+Cohesion: 0.25
+Nodes (8): scripts, android, ios, ios:clean, start, start:clean, test, web
 
 ### Community 14 - "expo"
 Cohesion: 0.67
 Nodes (3): expo, install, exclude
+
+### Community 30 - "weatherAggregator.js"
+Cohesion: 0.16
+Nodes (19): WeatherContext, WeatherProvider(), aggAvg(), aggMajorityPair(), buildAggregateData(), buildAggregateDays(), buildAggregateHourly(), buildTomorrowNarrative() (+11 more)
+
+### Community 32 - "test.yml"
+Cohesion: 0.12
+Nodes (16): runs-on, steps, timeout-minutes, jobs, aggregatore, name, on, pull_request (+8 more)
 
 ### Community 35 - "expo-web-browser"
 Cohesion: 0.46
@@ -142,16 +152,16 @@ Nodes (19): expo@~54.0.34, fs, path, { withDangerousMod }, fs, path, { withInfoP
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `expo` connect `generate_snapshot.js` to `package.json`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **Should `ForecastModal.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.10037878787878787 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Theming & Alerts UI` to `ForecastModal.js`, `App.js`, `HomeScreen.js`, `Alert Thresholds Settings`, `Stats Trend Charts`, `package.json`, `dependencies`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+  _Cohesion score 0.1103448275862069 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `HomeScreen.js` to `ForecastModal.js`, `App.js`, `Theming & Alerts UI`, `Alert Thresholds Settings`, `Stats Trend Charts`, `package.json`, `dependencies`, `weatherAggregator.js`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `App.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09872241579558652 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12433862433862433 - nodes in this community are weakly interconnected._
 - **Should `Theming & Alerts UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.08665269042627533 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09158186864014801 - nodes in this community are weakly interconnected._
 - **Should `Expo App Config` be split into smaller, more focused modules?**
   _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
 - **Should `HomeScreen.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.11304347826086956 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09948979591836735 - nodes in this community are weakly interconnected._

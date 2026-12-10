@@ -22,6 +22,8 @@
   "25": "react-native-svg",
   "27": "@sentry/react-native",
   "28": "@react-navigation/native",
+  "30": "weatherAggregator.js",
   "31": "@react-navigation/material-top-tabs@^7.4.28",
+  "32": "test.yml",
   "33": "@react-navigation/stack@^7.9.3"
 }
