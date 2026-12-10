@@ -1,8 +1,8 @@
 {
   ".claude/settings.json": {
-    "mtime": 1787150966.4674337,
-    "seen": 1793703630.862943,
-    "ast_hash": "e2d00bbeb3c3b987d69186476553b51f",
+    "mtime": 1795371877.4743125,
+    "seen": 1796902945.904006,
+    "ast_hash": "bfe523024f3aebd7e1f3b57fef835ffc",
     "semantic_hash": ""
   },
   "App.js": {
@@ -12,8 +12,8 @@
     "semantic_hash": ""
   },
   "app.json": {
-    "mtime": 1794391082.6343586,
-    "seen": 1794392901.881239,
+    "mtime": 1795081263.000218,
+    "seen": 1796902945.904011,
     "ast_hash": "54a2cb28fae0181228dae21d9bf87954",
     "semantic_hash": ""
   },
@@ -180,10 +180,10 @@
     "semantic_hash": ""
   },
   "src/services/aggregator.js": {
-    "mtime": 1783068782.856179,
-    "seen": 1793703630.862966,
-    "ast_hash": "6ddf46ecfaf40235730f518e67e1e8b7",
-    "semantic_hash": "6ddf46ecfaf40235730f518e67e1e8b7"
+    "mtime": 1796902899.6625588,
+    "seen": 1796902945.904033,
+    "ast_hash": "ec32d30b4de96f89f7571e9d8af96c2f",
+    "semantic_hash": ""
   },
   "src/services/climateNormals.js": {
     "mtime": 1782203264.5241728,
@@ -300,9 +300,9 @@
     "semantic_hash": "d0299886dcf770658dcd848ac33a8ce0"
   },
   "CLAUDE.md": {
-    "mtime": 1782158388.1112409,
-    "seen": 1793703630.8629792,
-    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "mtime": 1795373612.02789,
+    "seen": 1796902945.904047,
+    "ast_hash": "12aba1ea9af2b1ce6632e6c514d07e5c",
     "semantic_hash": ""
   },
   "index.html": {
@@ -401,12 +401,6 @@
     "ast_hash": "10243d735848a9a32385f4f45cb29665",
     "semantic_hash": ""
   },
-  "fWoCk437sYYrNPPUUTq7nvr6cp6Pmm80.txt": {
-    "mtime": 1787833795.894318,
-    "seen": 1793703630.8629801,
-    "ast_hash": "65269db293200a1b7ec43382d166940a",
-    "semantic_hash": ""
-  },
   "landing/tiktok9Cluib0RJlnGCWl2JzotkBeTejAggPoS.txt": {
     "mtime": 1787833510.34429,
     "seen": 1793703630.8629818,
@@ -441,12 +435,6 @@
     "mtime": 1787833510.3409634,
     "seen": 1793703630.862984,
     "ast_hash": "5d43fd1def6c1312b9937e4c9ead0946",
-    "semantic_hash": ""
-  },
-  "tiktokfWoCk437sYYrNPPUUTq7nvr6cp6Pmm80.txt": {
-    "mtime": 1787833795.89136,
-    "seen": 1793703630.862985,
-    "ast_hash": "65269db293200a1b7ec43382d166940a",
     "semantic_hash": ""
   },
   "scripts/ota-publish.sh": {

@@ -58,8 +58,10 @@ async function fetchAllDirect(lat, lon, backendErr = null) {
 
   // Logga provider che hanno fallito anche dopo i retry
   const providers = [['openMeteo', openMeteo], ['openWeather', openWeather], ['weatherApi', weatherApi], ['metNorway', metNorway]];
-  const offline = isNetworkError(backendErr)
-    && providers.every(([, r]) => r.status === 'rejected' && isNetworkError(r.reason));
+  // OpenWeather e WeatherAPI senza chiave nell'app tornano null senza fare richieste: non contano (SOLO1METEO-4).
+  const active = providers.filter(([, r]) => !(r.status === 'fulfilled' && r.value === null));
+  const offline = isNetworkError(backendErr) && active.length > 0
+    && active.every(([, r]) => r.status === 'rejected' && isNetworkError(r.reason));
   const opts = { skipSentry: offline }; // offline: solo log locale (tab Info)
   if (backendErr) logError('fetchAll:backend', backendErr, offline ? 'offline' : '', opts);
   providers.forEach(([name, r]) => {
