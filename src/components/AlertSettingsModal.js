@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { View, Text, Modal, ScrollView, TouchableOpacity, StyleSheet, Switch } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedGradientBg from './AnimatedGradientBg';
+import { logError } from '../utils/errorLogger';
 import {
   ALERT_TYPES,
   loadThresholds,
@@ -12,6 +13,12 @@ import {
   saveAlertsEnabled,
   getDefaultThresholds,
 } from '../services/weatherAlerts';
+import { loadNotificationPrefs, saveNotificationPrefs } from '../services/notifications';
+
+const NOTIFICATION_OPTIONS = [
+  { key: 'morning', label: 'Riepilogo del mattino', sub: 'Alle 7:00: minima, massima e pioggia, come media delle fonti' },
+  { key: 'rain', label: 'Avviso pioggia', sub: "Circa un'ora prima, se la probabilità media arriva al 60% (non di notte)" },
+];
 
 // Range e step per ogni soglia
 const STEPPER_CONFIG = {
@@ -35,6 +42,24 @@ export default function AlertSettingsModal({ visible, onClose, onSave }) {
   const [thresholds, setThresholds] = useState(getDefaultThresholds());
   const [enabled, setEnabled]       = useState(true);
   const [loaded, setLoaded]         = useState(false);
+  const [notif, setNotif]           = useState({ morning: false, rain: false });
+  const [notifDenied, setNotifDenied] = useState(false);
+
+  useEffect(() => {
+    if (visible) loadNotificationPrefs().then(setNotif);
+  }, [visible]);
+
+  // Si applica subito: l'attivazione può richiedere il permesso di sistema.
+  const toggleNotif = async (key, value) => {
+    const next = { ...notif, [key]: value };
+    try {
+      const ok = await saveNotificationPrefs(next);
+      setNotifDenied(!ok);
+      if (ok) setNotif(next);
+    } catch (e) {
+      logError('notifications:save', e, '', { skipSentry: true });
+    }
+  };
 
   useEffect(() => {
     if (visible) {
@@ -88,17 +113,40 @@ export default function AlertSettingsModal({ visible, onClose, onSave }) {
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <SafeAreaProvider>
       <AnimatedGradientBg>
         <SafeAreaView style={styles.safe}>
           {/* Header */}
           <View style={styles.header}>
-            <Text style={styles.headerTitle}>Soglie alert meteo</Text>
+            <Text style={styles.headerTitle}>Avvisi e notifiche</Text>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <MaterialCommunityIcons name="close" size={20} color={c.accent} />
             </TouchableOpacity>
           </View>
 
           <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+            {/* Notifiche locali */}
+            {NOTIFICATION_OPTIONS.map(o => (
+              <View key={o.key} style={styles.toggleRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.toggleLabel}>{o.label}</Text>
+                  <Text style={styles.toggleSub}>{o.sub}</Text>
+                </View>
+                <Switch
+                  value={notif[o.key]}
+                  onValueChange={v => toggleNotif(o.key, v)}
+                  accessibilityLabel={o.label}
+                  trackColor={{ false: '#334155', true: c.accent + '66' }}
+                  thumbColor={notif[o.key] ? c.accent : '#64748b'}
+                />
+              </View>
+            ))}
+            <Text style={[styles.toggleSub, { marginBottom: 16 }]}>
+              {notifDenied
+                ? 'Notifiche non consentite: attivale nelle Impostazioni del telefono.'
+                : "Valgono per l'ultima località aperta, salvata solo sul telefono. Ad app chiusa l'aggiornamento dipende dal sistema e l'orario non è garantito."}
+            </Text>
+
             {/* Toggle globale */}
             <View style={styles.toggleRow}>
               <View style={{ flex: 1 }}>
@@ -186,6 +234,7 @@ export default function AlertSettingsModal({ visible, onClose, onSave }) {
           </TouchableOpacity>
         </SafeAreaView>
       </AnimatedGradientBg>
+      </SafeAreaProvider>
     </Modal>
   );
 }

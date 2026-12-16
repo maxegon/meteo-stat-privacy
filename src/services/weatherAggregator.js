@@ -101,7 +101,15 @@ export const hourKey = (t, utcOffsetSeconds = 0) => {
 
 /** Percentuale valida o null. Il backend invia già tutto in scala 0-100:
  * non riscalare, altrimenti un 1% reale diventa 100%. */
-export const pct = v => (v == null || isNaN(v)) ? null : v;
+// INVARIANTE — vedi CLAUDE.md "Regole intoccabili": contano solo le fonti che
+// hanno il dato. Quante stanno entro `tolerance` dalla media.
+export const countWithinMean = (values, mean, tolerance = 2) => {
+  const valid = values.filter(v => v != null && !isNaN(v));
+  if (mean == null || isNaN(mean) || valid.length < 2) return null;
+  return { within: valid.filter(v => Math.abs(v - mean) < tolerance).length, total: valid.length };
+};
+
+export const pct = v =>(v == null || isNaN(v)) ? null : v;
 
 /** Estrae la data "YYYY-MM-DD" da un timestamp ISO o spazio-separato */
 export function getDateStr(t) { return t.replace('T', ' ').slice(0, 10); }

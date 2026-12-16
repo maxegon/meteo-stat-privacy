@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "app.json": {
-    "mtime": 1796903060.3113027,
-    "seen": 1796924678.441966,
-    "ast_hash": "54a2cb28fae0181228dae21d9bf87954",
+    "mtime": 1797446939.351397,
+    "seen": 1797446951.553066,
+    "ast_hash": "c3d0b1f769f51ae65219a28fcaf430d1",
     "semantic_hash": ""
   },
   "babel.config.js": {
@@ -36,15 +36,15 @@
     "semantic_hash": "33caa6d28d87fc7e637c033d0d7124b1"
   },
   "package.json": {
-    "mtime": 1796924468.3318772,
-    "seen": 1796924678.441969,
-    "ast_hash": "9c2c851f656411ed50de0ce72f552c26",
+    "mtime": 1797442825.5269551,
+    "seen": 1797442979.1539001,
+    "ast_hash": "8259324ff49dbaa582824f2ee09e24e1",
     "semantic_hash": ""
   },
   "src/components/AlertSettingsModal.js": {
-    "mtime": 1794387400.0028975,
-    "seen": 1794387434.3962939,
-    "ast_hash": "9244c8ae5c56d6e4b9df97b5c8861036",
+    "mtime": 1797443901.9455986,
+    "seen": 1797444011.173845,
+    "ast_hash": "301412328c1a665bd029c53f71b3a14a",
     "semantic_hash": ""
   },
   "src/components/AlertsButton.js": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/screens/HomeScreen.js": {
-    "mtime": 1792747263.4213061,
-    "seen": 1793703630.862963,
-    "ast_hash": "d4b967c3f68327685426265a602fa50a",
+    "mtime": 1797442902.7794538,
+    "seen": 1797442979.153915,
+    "ast_hash": "85fdc9506e96d7b71bcf895ba923849d",
     "semantic_hash": ""
   },
   "src/screens/InfoScreen.js": {
@@ -162,15 +162,15 @@
     "semantic_hash": ""
   },
   "src/screens/OnboardingScreen.js": {
-    "mtime": 1792051389.5949922,
-    "seen": 1793703630.862964,
-    "ast_hash": "0fa880b4feee01561224ac38b4599341",
+    "mtime": 1797443901.9471176,
+    "seen": 1797444011.173857,
+    "ast_hash": "65749e9772cb4e4f0f00e5d5599d54e8",
     "semantic_hash": ""
   },
   "src/screens/PrivacyPolicyScreen.js": {
-    "mtime": 1792051372.409418,
-    "seen": 1793703630.862965,
-    "ast_hash": "0af93ac1182abaf8371c8206fdf7824d",
+    "mtime": 1797442909.423025,
+    "seen": 1797442979.1539168,
+    "ast_hash": "51036ea7ec59266b5c653bfcb53170cc",
     "semantic_hash": ""
   },
   "src/screens/StatsScreen.js": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/services/weatherAggregator.js": {
-    "mtime": 1796924559.817027,
-    "seen": 1796924678.441994,
-    "ast_hash": "52f88fad21b0b3d228a09f992df34973",
+    "mtime": 1797442466.1060557,
+    "seen": 1797442508.346726,
+    "ast_hash": "6fc460d7a248304190d4b4849f66d0ef",
     "semantic_hash": ""
   },
   "src/services/weatherAlerts.js": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1792051372.4096982,
-    "seen": 1793703630.862981,
-    "ast_hash": "547abc7da0db57b3704b44ba638a67e0",
+    "mtime": 1797442965.4576082,
+    "seen": 1797442979.1539378,
+    "ast_hash": "61c66891baed947522bd4913c1b91feb",
     "semantic_hash": ""
   },
   "assets/adaptive-icon.png": {
@@ -503,10 +503,52 @@
     "ast_hash": "b47e3a884618f9fc257f2a356390bc2f",
     "semantic_hash": ""
   },
+  "test/countWithinMean.test.mjs": {
+    "mtime": 1797442459.760795,
+    "seen": 1797442508.346733,
+    "ast_hash": "ab331c853c75a58690fdf9679addd2cd",
+    "semantic_hash": ""
+  },
+  "src/services/notificationPlan.js": {
+    "mtime": 1797443123.41739,
+    "seen": 1797443124.14157,
+    "ast_hash": "9d268e620303081ad6b92affbc2ecc42",
+    "semantic_hash": ""
+  },
+  "src/services/notifications.js": {
+    "mtime": 1797443123.418533,
+    "seen": 1797443124.141571,
+    "ast_hash": "d515a4d3f863d76017fad0ab60710f33",
+    "semantic_hash": ""
+  },
+  "test/notificationPlan.test.mjs": {
+    "mtime": 1797443123.418842,
+    "seen": 1797443124.141579,
+    "ast_hash": "0229377dbb51f2d97f326b80014ca55a",
+    "semantic_hash": ""
+  },
+  "plugins/withoutPushEntitlement.js": {
+    "mtime": 1797444242.48928,
+    "seen": 1797444254.18926,
+    "ast_hash": "4f23f17a20e16060814befccc7a8eada",
+    "semantic_hash": ""
+  },
+  "scripts/build-ios.sh": {
+    "mtime": 1797444242.949579,
+    "seen": 1797444254.189261,
+    "ast_hash": "65b2bd03730c82ff2d08814c572c79a1",
+    "semantic_hash": ""
+  },
+  "assets/notification-icon.png": {
+    "mtime": 1797446934.5627432,
+    "seen": 1797446951.553111,
+    "ast_hash": "6c897aceeede3d139e54abd67bf42a53",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1794391071.3949568,
-    "seen": 1794392901.881293,
-    "ast_hash": "612ea3cc73c653f154b43425675e8d2f",
+    "mtime": 1797442829.8995333,
+    "seen": 1797442979.15395,
+    "ast_hash": "0a4e52bbf4c3694f1e5861269e484f40",
     "semantic_hash": ""
   }
 }

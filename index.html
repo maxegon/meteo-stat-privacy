@@ -39,7 +39,7 @@
 <main>
   <h1>Privacy Policy</h1>
   <p class="subtitle">Solo1Meteo</p>
-  <p class="updated">Ultimo aggiornamento: 15 ottobre 2026</p>
+  <p class="updated">Ultimo aggiornamento: 16 dicembre 2026</p>
 
   <section>
     <h2>1. Titolare del trattamento</h2>
@@ -54,7 +54,7 @@ Per qualsiasi domanda relativa alla privacy puoi scrivere all'indirizzo email so
     <h2>2. Quali dati raccogliamo</h2>
     <p>L'app raccoglie esclusivamente i seguenti dati:
 
-• Posizione geografica (latitudine e longitudine): solo se l'utente concede esplicitamente il permesso. Non viene associata a un profilo né salvata in modo permanente. Viene trasmessa al backend tecnico dell'app e ai servizi terzi descritti al punto 4 esclusivamente per ottenere le previsioni meteo, il nome della località e la mappa radar.
+• Posizione geografica (latitudine e longitudine): solo se l'utente concede esplicitamente il permesso. Non viene associata a un profilo né salvata in modo permanente sui nostri server (sul dispositivo solo come descritto al punto 6). Viene trasmessa al backend tecnico dell'app e ai servizi terzi descritti al punto 4 esclusivamente per ottenere le previsioni meteo, il nome della località e la mappa radar.
 
 • Città cercate manualmente: vengono salvate localmente sul dispositivo (tramite AsyncStorage) per mostrare le ricerche recenti. Il testo cercato viene inviato al servizio di ricerca città (Open-Meteo) solo per ottenere i risultati.
 
@@ -112,7 +112,7 @@ Il consenso può essere revocato in qualsiasi momento dalle Impostazioni del dis
 
   <section>
     <h2>6. Conservazione dei dati</h2>
-    <p>L'app non memorizza le coordinate GPS sul dispositivo: vengono usate in tempo reale per la richiesta meteo. Il backend mantiene solo una cache temporanea delle risposte (pochi minuti, chiave basata su coordinate arrotondate) e non crea archivi di posizione associati agli utenti. I log tecnici dell'infrastruttura di hosting possono conservare temporaneamente dati di connessione secondo le impostazioni del fornitore.
+    <p>Le coordinate vengono usate per la richiesta meteo. L'app le memorizza sul dispositivo solo se attivi le notifiche: salva l'ultima località aperta (nome e coordinate) per aggiornare gli avvisi anche ad app chiusa, e la cancella quando le disattivi. Le notifiche sono create sul telefono: non usiamo token push né server di notifica. Il GPS non viene letto ad app chiusa. Il backend mantiene solo una cache temporanea delle risposte (pochi minuti, chiave basata su coordinate arrotondate) e non crea archivi di posizione associati agli utenti. I log tecnici dell'infrastruttura di hosting possono conservare temporaneamente dati di connessione secondo le impostazioni del fornitore.
 
 Le città cercate manualmente e quelle preferite vengono salvate localmente sul dispositivo e possono essere cancellate in qualsiasi momento disinstallando l'app o cancellando i dati dell'app dalle impostazioni del dispositivo.</p>
   </section>

@@ -38,7 +38,8 @@ export default function OnboardingScreen({ onComplete }) {
         {/* Logo / titolo */}
         <MaterialCommunityIcons name="weather-partly-cloudy" size={72} color="#38bdf8" style={styles.icon} />
         <Text style={styles.title}>Solo1Meteo</Text>
-        <Text style={styles.tagline}>Una previsione, tante fonti</Text>
+        <Text style={styles.tagline}>Tante fonti meteo, una media</Text>
+        <Text style={styles.sourcesNote}>Non una fonte sola: fino a 8 servizi meteo di terze parti.</Text>
 
         {/* Cosa fa l'app */}
         <View style={styles.card}>
@@ -47,7 +48,9 @@ export default function OnboardingScreen({ onComplete }) {
             { icon: 'weather-partly-cloudy', text: 'Raccoglie previsioni da più fonti meteo (tra cui Open-Meteo, OpenWeatherMap, WeatherAPI, MET Norway) tramite un backend tecnico dell’app' },
             { icon: 'compare', text: 'Confronta i dati affiancati per mostrarti dove i modelli concordano o divergono' },
             { icon: 'chart-timeline-variant', text: 'Mostra previsioni orarie e giornaliere fino a 16 giorni' },
-            { icon: 'shield-check-outline', text: 'Nessun account e nessun profilo utente: la posizione non viene associata a te né salvata in modo permanente' },
+            { icon: 'magnify', text: 'Puoi cercare qualsiasi città e salvarla tra le preferite, anche senza attivare la posizione' },
+            { icon: 'bell-alert-outline', text: 'Mostra gli avvisi pubblicati da fonti terze, quando disponibili' },
+            { icon: 'shield-check-outline', text: 'Nessun account e nessun profilo utente: la posizione non viene associata a te e resta salvata sul telefono solo se attivi le notifiche' },
           ].map((item, i) => (
             <View key={i} style={styles.featureRow}>
               <MaterialCommunityIcons name={item.icon} size={20} color="#38bdf8" />
@@ -131,7 +134,8 @@ const styles = StyleSheet.create({
   content: { padding: 24, alignItems: 'center' },
   icon: { marginTop: 16, marginBottom: 12 },
   title: { color: '#f1f5f9', fontSize: 26, fontWeight: '700', letterSpacing: 1, textAlign: 'center' },
-  tagline: { color: '#94a3b8', fontSize: 12, fontWeight: '300', textAlign: 'center', marginTop: 6, marginBottom: 28, letterSpacing: 0.3 },
+  tagline: { color: '#f1f5f9', fontSize: 17, fontWeight: '700', textAlign: 'center', marginTop: 8, letterSpacing: 0.3 },
+  sourcesNote: { color: '#94a3b8', fontSize: 13, fontWeight: '400', textAlign: 'center', marginTop: 6, marginBottom: 24 },
   card: {
     width: '100%', backgroundColor: '#1e293b',
     borderRadius: 14, borderWidth: 1, borderColor: '#334155',

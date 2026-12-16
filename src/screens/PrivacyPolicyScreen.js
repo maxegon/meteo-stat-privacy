@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const LAST_UPDATE = '15 ottobre 2026';
+const LAST_UPDATE = '16 dicembre 2026';
 const TITOLARE = 'Maxi Egon — maxegonit@gmail.com';
 
 const Section = ({ title, children }) => (
@@ -25,7 +25,7 @@ export default function PrivacyPolicyScreen({ onAccept, showAcceptButton = false
         </Section>
 
         <Section title="2. Quali dati raccogliamo">
-          {`L'app raccoglie esclusivamente i seguenti dati:\n\n• Posizione geografica (latitudine e longitudine): solo se l'utente concede esplicitamente il permesso. Non viene associata a un profilo né salvata in modo permanente. Viene trasmessa al backend tecnico dell'app e ai servizi terzi descritti al punto 4 esclusivamente per ottenere le previsioni meteo, il nome della località e la mappa radar.\n\n• Città cercate manualmente: vengono salvate localmente sul dispositivo (tramite AsyncStorage) per mostrare le ricerche recenti. Il testo cercato viene inviato al servizio di ricerca città (Open-Meteo) solo per ottenere i risultati.\n\n• Dati tecnici di errore e crash (tramite Sentry): in caso di errore o arresto anomalo vengono inviati informazioni tecniche sul dispositivo e sull'errore. L'app è configurata per non inviare intenzionalmente identificativi dell'utente né coordinate geografiche e per rimuovere le coordinate dai messaggi di errore; il servizio di ricezione può comunque vedere l'indirizzo IP della connessione, che non viene conservato secondo la configurazione del progetto.\n\nL'app NON raccoglie: nome, email, numeri di telefono, identificatori pubblicitari, dati biometrici, dati di pagamento.`}
+          {`L'app raccoglie esclusivamente i seguenti dati:\n\n• Posizione geografica (latitudine e longitudine): solo se l'utente concede esplicitamente il permesso. Non viene associata a un profilo né salvata in modo permanente sui nostri server (sul dispositivo solo come descritto al punto 6). Viene trasmessa al backend tecnico dell'app e ai servizi terzi descritti al punto 4 esclusivamente per ottenere le previsioni meteo, il nome della località e la mappa radar.\n\n• Città cercate manualmente: vengono salvate localmente sul dispositivo (tramite AsyncStorage) per mostrare le ricerche recenti. Il testo cercato viene inviato al servizio di ricerca città (Open-Meteo) solo per ottenere i risultati.\n\n• Dati tecnici di errore e crash (tramite Sentry): in caso di errore o arresto anomalo vengono inviati informazioni tecniche sul dispositivo e sull'errore. L'app è configurata per non inviare intenzionalmente identificativi dell'utente né coordinate geografiche e per rimuovere le coordinate dai messaggi di errore; il servizio di ricezione può comunque vedere l'indirizzo IP della connessione, che non viene conservato secondo la configurazione del progetto.\n\nL'app NON raccoglie: nome, email, numeri di telefono, identificatori pubblicitari, dati biometrici, dati di pagamento.`}
         </Section>
 
         <Section title="3. Finalità del trattamento">
@@ -41,7 +41,7 @@ export default function PrivacyPolicyScreen({ onAccept, showAcceptButton = false
         </Section>
 
         <Section title="6. Conservazione dei dati">
-          {`L'app non memorizza le coordinate GPS sul dispositivo: vengono usate in tempo reale per la richiesta meteo. Il backend mantiene solo una cache temporanea delle risposte (pochi minuti, chiave basata su coordinate arrotondate) e non crea archivi di posizione associati agli utenti. I log tecnici dell'infrastruttura di hosting possono conservare temporaneamente dati di connessione secondo le impostazioni del fornitore.\n\nLe città cercate manualmente e quelle preferite vengono salvate localmente sul dispositivo e possono essere cancellate in qualsiasi momento disinstallando l'app o cancellando i dati dell'app dalle impostazioni del dispositivo.`}
+          {`Le coordinate vengono usate per la richiesta meteo. L'app le memorizza sul dispositivo solo se attivi le notifiche: salva l'ultima località aperta (nome e coordinate) per aggiornare gli avvisi anche ad app chiusa, e la cancella quando le disattivi. Le notifiche sono create sul telefono: non usiamo token push né server di notifica. Il GPS non viene letto ad app chiusa. Il backend mantiene solo una cache temporanea delle risposte (pochi minuti, chiave basata su coordinate arrotondate) e non crea archivi di posizione associati agli utenti. I log tecnici dell'infrastruttura di hosting possono conservare temporaneamente dati di connessione secondo le impostazioni del fornitore.\n\nLe città cercate manualmente e quelle preferite vengono salvate localmente sul dispositivo e possono essere cancellate in qualsiasi momento disinstallando l'app o cancellando i dati dell'app dalle impostazioni del dispositivo.`}
         </Section>
 
         <Section title="7. I tuoi diritti (GDPR)">

@@ -28,6 +28,7 @@ import { isCoastal } from '../utils/isCoastal';
 import AlertsButton from '../components/AlertsButton';
 import AlertsSheet from '../components/AlertsSheet';
 import AlertSettingsModal from '../components/AlertSettingsModal';
+import { syncNotifications } from '../services/notifications';
 import ProviderStatusBanner from '../components/ProviderStatusBanner';
 import { detectAlerts, extractOfficialAlerts, loadThresholds, loadAlertsEnabled, checkDayThresholds, checkHourThresholds } from '../services/weatherAlerts';
 import { loadFavorites, toggleFavorite, isFavorite } from '../services/favorites';
@@ -39,6 +40,7 @@ import {
   buildTomorrowNarrative,
   getDateStr, getHour, getActiveProviderCount,
   resolveNowCondition, findCurrentHourIndex,
+  countWithinMean,
 } from '../services/weatherAggregator';
 
 // Municipi/circoscrizioni sono unità amministrative, non nomi di quartiere
@@ -220,6 +222,10 @@ export default function HomeScreen({ navigation }) {
   // calcolato con weather non ancora assegnato, quindi sempre con []
   // (nessun alert ufficiale mostrato, anche quando ce n'erano).
   const officialAlerts = useMemo(() => extractOfficialAlerts(weather), [weather]);
+
+  // Riprogramma le notifiche locali quando arrivano dati nuovi. `cityInfo` è
+  // volutamente fuori dalle dipendenze: cambia prima dei dati della nuova città.
+  useEffect(() => { syncNotifications(weather, cityInfo); }, [weather]);
   // FIX 2026-07-03 — conteggio fonti attive per ProviderStatusBanner (vedi
   // HANDOFF.md §5). Stessa lista di 8 provider "core" usata dagli aggregatori.
   // FIX: stesso motivo di officialAlerts sopra — dichiarato dopo useWeather().
@@ -634,6 +640,7 @@ export default function HomeScreen({ navigation }) {
       {!loading && !weather && (
         <>
           {searchBar}
+          <Text style={styles.emptyHint}>Puoi cercare una città anche senza attivare la posizione.</Text>
           {gpsBlocked && (
             <TouchableOpacity style={styles.gpsBanner} onPress={() => Linking.openSettings()}>
               <MaterialCommunityIcons name="map-marker-off" size={18} color="#fbbf24" />
@@ -840,7 +847,7 @@ export default function HomeScreen({ navigation }) {
                 </TouchableOpacity>
               </View>
             </View>
-            <Text style={styles.appSubtitle}>Una previsione, tante fonti</Text>
+            <Text style={styles.appSubtitle}>Tante fonti meteo, una media</Text>
             <Text style={styles.tagline} numberOfLines={1} adjustsFontSizeToFit>
               {weather
                 ? (weather.isFallback
@@ -998,6 +1005,12 @@ export default function HomeScreen({ navigation }) {
                 // radar e non dalla media dei modelli — vale in entrambi i
                 // versi (pioggia confermata / pioggia esclusa).
                 const radarOverride = nowCondition?.source === 'radar';
+                // Quante fonti stanno vicine alla media mostrata (temperatura
+                // attuale): rende visibile l'accordo senza aprire il Confronto.
+                const agreement = countWithinMean([
+                  weather.openMeteo, weather.openWeather, weather.weatherApi, weather.metNorway,
+                  weather.brightsky, weather.visualCrossing, weather.sevenTimer, weather.tomorrowIo,
+                ].map(p => p?.current?.temperature), weather.consensus.temperature);
                 const displayDesc = nowCondition?.label
                   || translateDescription(nowCondition?.description || weather.consensus.description);
                 const displayIcon = nowCondition?.icon || weather.consensus.icon || 'weather-partly-cloudy';
@@ -1029,6 +1042,11 @@ export default function HomeScreen({ navigation }) {
                     <Text style={styles.consensusTemp}>{Math.round(weather.consensus.temperature)}°C</Text>
                     <WeatherIcon name={displayIcon} size={48} dark={dark} />
                   </View>
+                  {agreement && (
+                    <Text style={styles.agreementText}>
+                      Temperatura: {agreement.within} fonti su {agreement.total} entro 2° dalla media
+                    </Text>
+                  )}
                   {/* Riga 3: 📡 radar live · 🌧 X%  · mm  💧 umidità%  📊 pressione hPa — sotto, giustificati a destra */}
                   {(rain != null || humidity != null || pressure != null || radarOverride) && (
                     <View style={styles.consensusBadgeRow}>
@@ -1685,6 +1703,8 @@ function makeStyles(c, dark) {
     // (vedi stesso problema riscontrato nelle card orarie su Samsung One UI).
     overflow: 'hidden',
   },
+  agreementText: { color: c.textMuted, fontSize: 12, fontWeight: '600', marginBottom: 6 },
+  emptyHint: { color: c.textMuted, fontSize: 13, textAlign: 'center', marginHorizontal: 24, marginBottom: 8 },
   consensusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
   consensusLabel: { color: c.accent, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
   consensusMainRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 4 },
