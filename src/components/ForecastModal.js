@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
-  TouchableOpacity, useWindowDimensions, Platform,
+  TouchableOpacity, useWindowDimensions, Platform, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -215,7 +215,7 @@ function MiniRainChart({ hourly, dark, T, width }) {
   );
 }
 
-export default function ForecastModal({ visible, onClose, data, title, color, initialDay = 0, marine, alertsEnabled, alertThresholds, cityInfo }) {
+export default function ForecastModal({ visible, onClose, data, title, color, initialDay = 0, marine, alertsEnabled, alertThresholds, cityInfo, showTomorrowCredit }) {
   const [selectedDay, setSelectedDay] = useState(initialDay);
   const inlineScrollRef    = useRef(null);
   const inlineDayOffsetsRef = useRef([]);
@@ -387,6 +387,15 @@ export default function ForecastModal({ visible, onClose, data, title, color, in
             <Text style={[styles.attribText, { color: T.muted }]}>
               I provider si riducono con i giorni · oltre il giorno 10 restano solo Open-Meteo e Visual Crossing
             </Text>
+            {showTomorrowCredit && (
+              <Text
+                style={{ fontSize: 9, color: T.muted }}
+                accessibilityRole="link"
+                onPress={() => Linking.openURL('https://www.tomorrow.io/')}
+              >
+                Powered by Tomorrow.io ↗
+              </Text>
+            )}
           </View>
 
           {/* ── Timeline continua — tutti i giorni in un'unica riga orizzontale ── */}

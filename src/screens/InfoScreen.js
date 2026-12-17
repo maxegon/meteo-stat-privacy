@@ -228,7 +228,8 @@ export default function InfoScreen() {
           <Text style={styles.sectionTitle}>Note legali</Text>
           <Text style={styles.body}>
             Tutti i dati meteo provengono direttamente dalle API pubbliche dei rispettivi fornitori. L'app non copia o estrae dati da altri siti o applicazioni.{'\n\n'}
-            Le previsioni meteo sono indicative. L'app non si assume responsabilità per decisioni prese sulla base delle informazioni mostrate.{'\n\n'}
+            Le informazioni meteo mostrate sono fornite solo a scopo informativo generale. Previsioni e condizioni sono probabilistiche e possono non essere accurate per il tuo luogo o momento. Non usare questi dati come unica base per decisioni che riguardano la sicurezza personale, l'aviazione, la navigazione marittima, la pianificazione delle emergenze o altre attività critiche per la sicurezza. Per decisioni in cui l'accuratezza è essenziale consulta sempre i servizi meteorologici ufficiali e le autorità competenti.{'\n\n'}
+            L'app non si assume responsabilità per decisioni prese sulla base delle informazioni mostrate.{'\n\n'}
             Solo1Meteo è un'app indipendente, sviluppata da un singolo sviluppatore. Non è affiliata, sponsorizzata o gestita da alcun ente governativo o servizio meteorologico nazionale (inclusi, a titolo esemplificativo, MET Norway/Yr.no, DWD o NOAA). Tutti i marchi e i dati appartengono ai rispettivi proprietari e sono utilizzati tramite le loro API/licenze pubbliche, con attribuzione visibile nell'app.
           </Text>
         </View>

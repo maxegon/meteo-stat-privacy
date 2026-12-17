@@ -1,5 +1,5 @@
 import React, { useRef, forwardRef, useImperativeHandle } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Text, Linking } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 const RadarMap = forwardRef(function RadarMap({ latitude, longitude, weatherEmoji }, ref) {
@@ -109,6 +109,12 @@ const RadarMap = forwardRef(function RadarMap({ latitude, longitude, weatherEmoj
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19
     }).addTo(map);
+
+    // Crediti obbligatori (termini OpenStreetMap e RainViewer). In alto a
+    // destra: in basso ci sono legenda e controlli.
+    map.attributionControl.setPosition('topright');
+    map.attributionControl.addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+    map.attributionControl.addAttribution('Weather data by <a href="https://www.rainviewer.com/">RainViewer</a>');
 
     // Marker meteo — vero marker Leaflet ancorato a [lat, lon], quindi segue
     // pan/zoom (a differenza di un overlay React Native fisso al centro
@@ -233,6 +239,12 @@ const RadarMap = forwardRef(function RadarMap({ latitude, longitude, weatherEmoj
         domStorageEnabled
         allowsInlineMediaPlayback
         mixedContentMode="never"
+        // I link dei crediti si aprono nel browser, non dentro la mappa.
+        onShouldStartLoadWithRequest={({ url }) => {
+          if (!/^https:\/\/(www\.)?(rainviewer\.com|openstreetmap\.org|leafletjs\.com)/.test(url)) return true;
+          Linking.openURL(url);
+          return false;
+        }}
       />
     </View>
   );

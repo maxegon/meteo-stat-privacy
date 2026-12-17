@@ -1103,6 +1103,16 @@ export default function HomeScreen({ navigation }) {
                   </View>
                 );
               })()}
+              {/* Credito obbligatorio (termini Tomorrow.io): vicino ai dati, con link */}
+              {weather.tomorrowIo && (
+                <Text
+                  style={styles.poweredBy}
+                  accessibilityRole="link"
+                  onPress={() => Linking.openURL('https://www.tomorrow.io/')}
+                >
+                  Powered by Tomorrow.io ↗
+                </Text>
+              )}
               {/* Riga Mare — visibile solo se città costiera (entro ~50 km dalla costa) */}
               {isCoastal(cityInfo?.lat, cityInfo?.lon) && seaStateFromWind(weather.consensus.windspeed) && (() => {
                 const sea = seaStateFromWind(weather.consensus.windspeed);
@@ -1595,6 +1605,7 @@ export default function HomeScreen({ navigation }) {
         alertsEnabled={alertsEnabled}
         alertThresholds={alertThresholds}
         cityInfo={cityInfo}
+        showTomorrowCredit={!!weather?.tomorrowIo}
       />
 
       {/* Pannello alert (aperto dal bottone lampeggiante) — overlay in-tree,
@@ -1704,6 +1715,7 @@ function makeStyles(c, dark) {
     overflow: 'hidden',
   },
   agreementText: { color: c.textMuted, fontSize: 12, fontWeight: '600', marginBottom: 6 },
+  poweredBy: { color: c.textMuted, fontSize: 10, textAlign: 'right', marginTop: 6 },
   emptyHint: { color: c.textMuted, fontSize: 13, textAlign: 'center', marginHorizontal: 24, marginBottom: 8 },
   consensusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
   consensusLabel: { color: c.accent, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
