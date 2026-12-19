@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking, Modal } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking, Modal, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { PROVIDERS } from '../services/providers';
@@ -16,6 +16,8 @@ import appJson from '../../app.json';
 
 const APP_VERSION = appJson.expo.version;
 const DEV_TAPS_REQUIRED = 5;
+const IS_ANDROID = Platform.OS === 'android';
+const STORE_NAME = IS_ANDROID ? 'Google Play' : 'App Store';
 
 export default function InfoScreen() {
   const [showPolicy, setShowPolicy]     = useState(false);
@@ -167,17 +169,17 @@ export default function InfoScreen() {
 
         {/* App esterne — altre app, non collegate a Solo1Meteo */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Altre app utili (esterne)</Text>
+          <Text style={styles.sectionTitle}>Un'app esterna utile</Text>
           <Text style={styles.note}>
-            Sono app di terze parti, indipendenti da Solo1Meteo: toccando una scheda si apre la loro pagina sull'App Store. Offrono ciò che qui manca, cioè mappe vento animate e radar ad alta risoluzione.
+            È un'app di terzi, indipendente da Solo1Meteo: toccando la scheda si apre la sua pagina su {STORE_NAME}. Offre ciò che qui manca, cioè mappe del vento animate.
           </Text>
           {EXTERNAL_APPS.map(app => (
-            <TouchableOpacity key={app.name} style={styles.extCard} onPress={() => Linking.openURL(app.appStore)}>
+            <TouchableOpacity key={app.name} style={styles.extCard} onPress={() => Linking.openURL(IS_ANDROID ? app.playStore : app.appStore)}>
               <Text style={styles.extLogo}>{app.fallback}</Text>
               <View style={styles.extInfo}>
                 <Text style={styles.extName}>{app.name}</Text>
                 <Text style={styles.extNote}>{app.note}</Text>
-                <Text style={styles.extNote}>App esterna · si apre l'App Store</Text>
+                <Text style={styles.extNote}>App esterna · si apre {STORE_NAME}</Text>
               </View>
               <Text style={styles.extArrow}>↗</Text>
             </TouchableOpacity>
