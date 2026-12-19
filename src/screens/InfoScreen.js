@@ -113,7 +113,7 @@ export default function InfoScreen() {
             { icon: 'scale-balance', color: '#38bdf8', title: 'Giorni 0–2: fino a 8 provider', body: 'Temperatura, icona e descrizione sono la media dei provider attivi (fino a 8). L\'icona del giorno riflette il tempo prevalente nelle ore diurne (6–20).' },
             { icon: 'clock-outline', color: '#fbbf24', title: 'Giorni 3–9: copertura graduale', body: 'I provider si esauriscono progressivamente: WeatherAPI a 3gg, OWM e Tomorrow.io a 5gg, 7Timer a 8gg, MetNorway e Brightsky a 9–10gg. L\'app usa automaticamente tutti quelli con dati disponibili.' },
             { icon: 'calendar-range', color: '#818cf8', title: 'Giorni 10–16: 1–2 provider', body: 'Oltre i 10 giorni restano solo Open-Meteo (16gg) e Visual Crossing (15gg). Dal giorno 15 solo Open-Meteo. Con meno fonti la media è meno rappresentativa: il contatore indica sempre quante ne vengono usate.' },
-            { icon: 'thermometer', color: '#fb923c', title: 'Dati meteo per fonte: dati originali', body: 'In questa sezione ogni card mostra i dati originali del singolo provider, senza alcuna media. Tocca una card per vedere le previsioni complete di quella fonte.' },
+            { icon: 'thermometer', color: '#fb923c', title: 'Schede delle singole fonti: dati originali', body: 'Nella sezione «Dati meteo per fonte» ogni scheda mostra i dati originali di un solo provider, senza alcuna media. Tocca una scheda per vedere le previsioni complete di quella fonte.' },
           ].map((item, i) => (
             <View key={i} style={styles.methodRow}>
               <MaterialCommunityIcons name={item.icon} size={20} color={item.color} />
@@ -150,11 +150,26 @@ export default function InfoScreen() {
           ))}
         </View>
 
-        {/* Strumenti complementari */}
+        {/* Radar integrato nell'app — da dove arrivano i dati della mappa */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Strumenti complementari</Text>
+          <Text style={styles.sectionTitle}>Radar pioggia (scheda «Radar»)</Text>
+          <Text style={styles.body}>
+            La scheda Radar mostra la pioggia in movimento sulla mappa. Non fa parte delle previsioni e non entra nella media delle fonti.{'\n\n'}
+            • Immagini radar: RainViewer, aggiornate circa ogni 10 minuti.{'\n'}
+            • Mappa di base (strade e località): © OpenStreetMap.
+          </Text>
+          <Text style={styles.extLinkRow}>
+            <Text style={styles.disclaimerLink} onPress={() => Linking.openURL('https://www.rainviewer.com/')}>RainViewer ↗</Text>
+            {'   '}
+            <Text style={styles.disclaimerLink} onPress={() => Linking.openURL('https://www.openstreetmap.org/copyright')}>OpenStreetMap ↗</Text>
+          </Text>
+        </View>
+
+        {/* App esterne — altre app, non collegate a Solo1Meteo */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Altre app utili (esterne)</Text>
           <Text style={styles.note}>
-            Solo1Meteo include una mappa radar della pioggia (RainViewer, aggiornata circa ogni 10 minuti) ma non mappe vento animate né radar ad alta risoluzione: queste app li offrono
+            Sono app di terze parti, indipendenti da Solo1Meteo: toccando una scheda si apre la loro pagina sull'App Store. Offrono ciò che qui manca, cioè mappe vento animate e radar ad alta risoluzione.
           </Text>
           {EXTERNAL_APPS.map(app => (
             <TouchableOpacity key={app.name} style={styles.extCard} onPress={() => Linking.openURL(app.appStore)}>
@@ -162,28 +177,23 @@ export default function InfoScreen() {
               <View style={styles.extInfo}>
                 <Text style={styles.extName}>{app.name}</Text>
                 <Text style={styles.extNote}>{app.note}</Text>
+                <Text style={styles.extNote}>App esterna · si apre l'App Store</Text>
               </View>
               <Text style={styles.extArrow}>↗</Text>
             </TouchableOpacity>
           ))}
         </View>
 
-        {/* Impostazioni alert meteo */}
+        {/* Avvisi e notifiche: spiegazione + accesso alle impostazioni */}
         <AlertSettingsModal
           visible={showAlertSettings}
           onClose={() => setShowAlertSettings(false)}
         />
-        <TouchableOpacity style={styles.policyBtn} onPress={() => setShowAlertSettings(true)}>
-          <MaterialCommunityIcons name="bell-alert-outline" size={18} color="#f59e0b" />
-          <Text style={styles.policyBtnText}>Soglie alert meteo</Text>
-          <MaterialCommunityIcons name="chevron-right" size={18} color="#f59e0b" />
-        </TouchableOpacity>
-
-        {/* Spiegazione alert */}
-        <View style={[styles.section, { marginTop: 14 }]}>
-          <Text style={styles.sectionTitle}>Come funzionano gli alert</Text>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Avvisi e notifiche</Text>
           {[
-            { icon: 'bell-alert-outline', color: '#f59e0b', title: 'Soglie fisse (personalizzabili)', body: 'L\'app mostra un banner nella schermata principale quando le previsioni superano una soglia critica: caldo ≥35°C, freddo ≤0°C, pioggia ≥20mm, vento ≥60km/h, UV ≥8. Puoi modificare ogni soglia dal pulsante qui sopra.' },
+            { icon: 'bell-outline', color: '#4ade80', title: 'Notifiche (opzionali)', body: 'Riepilogo del mattino alle 7:00 (minima, massima e pioggia) e avviso pioggia circa un\'ora prima, quando la probabilità media arriva al 60%. Si attivano e disattivano dal pulsante qui sotto.' },
+            { icon: 'bell-alert-outline', color: '#f59e0b', title: 'Banner di condizioni estreme (soglie fisse)', body: 'Nella schermata principale compare un banner quando le previsioni superano una soglia critica. Valori predefiniti: caldo ≥35°C, freddo ≤0°C, pioggia ≥20mm, vento ≥60km/h, UV ≥8. Ogni soglia si può modificare dal pulsante qui sotto.' },
             { icon: 'chart-timeline-variant-shimmer', color: '#a855f7', title: 'Anomalia climatica (automatico)', body: 'Oltre alle soglie fisse, l\'app confronta le previsioni con le medie storiche della tua zona (ultimi 3 anni, stesso periodo). Se un valore si discosta molto dalla norma, appare un alert "anomalia" — anche se la soglia fissa non è superata.' },
             { icon: 'information-outline', color: '#38bdf8', title: 'Priorità e visualizzazione', body: 'Tutti gli alert attivi sono visibili contemporaneamente. Se una condizione supera sia la soglia fissa sia l\'anomalia, viene mostrato solo l\'alert fisso (più urgente). Ogni banner è chiudibile singolarmente.' },
           ].map((item, i) => (
@@ -195,6 +205,11 @@ export default function InfoScreen() {
               </View>
             </View>
           ))}
+          <TouchableOpacity style={[styles.policyBtn, { marginBottom: 0 }]} onPress={() => setShowAlertSettings(true)}>
+            <MaterialCommunityIcons name="bell-cog-outline" size={18} color="#f59e0b" />
+            <Text style={styles.policyBtnText}>Gestisci avvisi, notifiche e soglie</Text>
+            <MaterialCommunityIcons name="chevron-right" size={18} color="#f59e0b" />
+          </TouchableOpacity>
         </View>
 
         {/* Affidabilità */}
@@ -207,7 +222,7 @@ export default function InfoScreen() {
         {/* Segnala Meteo */}
         <TouchableOpacity style={[styles.policyBtn, { marginTop: 6 }]} onPress={() => Linking.openURL('https://www.meteonetwork.it')}>
           <MaterialCommunityIcons name="flag-outline" size={18} color={c.accent} />
-          <Text style={styles.policyBtnText}>Segnala Meteo (MeteoNetwork)</Text>
+          <Text style={styles.policyBtnText}>Segnala il meteo reale (sito MeteoNetwork)</Text>
           <MaterialCommunityIcons name="chevron-right" size={18} color={c.accent} />
         </TouchableOpacity>
 
@@ -219,7 +234,7 @@ export default function InfoScreen() {
         </TouchableOpacity>
         <TouchableOpacity style={[styles.policyBtn, { marginTop: 6 }]} onPress={() => Linking.openURL('https://maxegon.github.io/meteo-stat-privacy/')}>
           <MaterialCommunityIcons name="web" size={18} color="#64748b" />
-          <Text style={[styles.policyBtnText, { color: c.accent }]}>Privacy Policy (web)</Text>
+          <Text style={[styles.policyBtnText, { color: c.accent }]}>Privacy Policy (versione sul web)</Text>
           <MaterialCommunityIcons name="open-in-new" size={16} color={c.accent} />
         </TouchableOpacity>
 
@@ -320,6 +335,7 @@ function makeStyles(c) {
   provFree: { color: c.textMuted, fontSize: 11, fontWeight: '300', marginTop: 2 },
   provOfficial: { color: c.accent, fontSize: 11, marginTop: 4, textDecorationLine: 'underline' },
   extLink: { color: c.accent, fontSize: 16 },
+  extLinkRow: { marginTop: 8 },
   methodRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 14 },
   methodText: { flex: 1 },
   methodTitle: { fontSize: 13, fontWeight: '700', marginBottom: 3 },
