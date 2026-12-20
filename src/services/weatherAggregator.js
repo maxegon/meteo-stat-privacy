@@ -442,8 +442,10 @@ export const buildAggregateDays = (w) => {
     // passato ma la temperatura attuale supera le previsioni rimanenti.
     const allDayTemps = dayHours.map(h => h.temp).filter(v => v != null && !isNaN(v));
     if (allDayTemps.length && day.date === base[0]?.date && w.consensus?.temperature != null) allDayTemps.push(w.consensus.temperature);
-    const tempMaxVal = allDayTemps.length ? Math.round(Math.max(...allDayTemps)) : Math.round(aggAvg(maxVals) ?? day.tempMax);
-    const tempMinVal = allDayTemps.length ? Math.round(Math.min(...allDayTemps)) : Math.round(aggAvg(minVals) ?? day.tempMin);
+    // Math.round(null) vale 0: senza dato la temperatura deve restare null, non diventare "0°".
+    const roundOrNull = v => (v == null || isNaN(v) ? null : Math.round(v));
+    const tempMaxVal = allDayTemps.length ? Math.round(Math.max(...allDayTemps)) : roundOrNull(aggAvg(maxVals) ?? day.tempMax);
+    const tempMinVal = allDayTemps.length ? Math.round(Math.min(...allDayTemps)) : roundOrNull(aggAvg(minVals) ?? day.tempMin);
     return {
       ...day,
       tempMax: tempMaxVal,
