@@ -29,14 +29,15 @@ test("pioggia: un solo avviso un'ora prima, con media e numero di fonti", () => 
   assert.equal(plan.length, 1);
   assert.equal(plan[0].date.getTime(), lead.getTime());
   assert.match(plan[0].title, /dalle 12:00/);
-  assert.match(plan[0].body, /Media di 2 fonti: probabilità 80%/);
+  assert.match(plan[0].body, /Media di 2 fonti · probabilità 80%/);
 });
 
 test('riepilogo del mattino: alle 7, con numero di fonti', () => {
   const plan = buildNotificationPlan({ weather, city, prefs: { morning: true }, now: new Date(2099, 6, 1, 6, 0) });
   assert.equal(plan.length, 1);
   assert.equal(plan[0].date.getHours(), 7);
-  assert.match(plan[0].body, /Media di 2 fonti: min \d+°, max \d+°/);
+  assert.match(plan[0].title, /oggi: \d+° → \d+°/);
+  assert.match(plan[0].body, /^Media di 2 fonti/);
 });
 
 test('risposta vuota (senza rete): non va riprogrammato nulla', () => {

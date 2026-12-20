@@ -36,12 +36,13 @@ function morningNotifications(weather, city, now) {
     const [y, m, d] = String(day.date).slice(0, 10).split('-').map(Number);
     const date = new Date(y, m - 1, d, MORNING_HOUR, 0, 0);
     if (!(date > now) || day.tempMax == null || day.tempMin == null || !day.providerCount) continue;
-    const rain = day.precipProbability != null ? `, pioggia fino al ${Math.round(day.precipProbability)}%` : '';
+    const likelyRain = day.precipProbability >= RAIN_THRESHOLD;
+    const rain = day.precipProbability != null ? ` · pioggia fino al ${Math.round(day.precipProbability)}%` : '';
     out.push({
       id: `morning-${day.date}`,
       date,
-      title: `${city.name}: il meteo di oggi`,
-      body: `Media di ${sources(day.providerCount)}: min ${day.tempMin}°, max ${day.tempMax}°${rain}. Dati di terze parti, aggiornati il ${stamp(now)}.`,
+      title: `${city.name} oggi: ${day.tempMin}° → ${day.tempMax}°${likelyRain ? ', pioggia probabile ☔' : ''}`,
+      body: `Media di ${sources(day.providerCount)}${rain} · agg. ${stamp(now)}`,
     });
   }
   return out;
@@ -65,8 +66,8 @@ function rainNotification(weather, city, now) {
     return [{
       id: 'rain',
       date,
-      title: `${city.name}: possibile pioggia dalle ${cityHour}:00`,
-      body: `Media di ${sources(n)}: probabilità ${Math.round(h.precipProb)}%. Dati di terze parti, aggiornati il ${stamp(now)}.`,
+      title: `${city.name}: porta l'ombrello, pioggia dalle ${cityHour}:00 ☔`,
+      body: `Media di ${sources(n)} · probabilità ${Math.round(h.precipProb)}% · agg. ${stamp(now)}`,
     }];
   }
   return [];
