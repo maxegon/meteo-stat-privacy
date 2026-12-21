@@ -79,6 +79,37 @@ export async function syncNotifications(weather, city) {
   }
 }
 
+/**
+ * Invia tra 3 secondi la notifica del mattino coi dati attuali (anche con
+ * l'interruttore spento) e conta quelle già in coda. Serve a vedere il testo
+ * reale senza aspettare le 7:00.
+ */
+export async function sendTestNotification() {
+  if (!last || !hasForecast(last.weather)) return { ok: false, reason: 'nodata' };
+  const { granted } = await Notifications.requestPermissionsAsync();
+  if (!granted) return { ok: false, reason: 'denied' };
+  const sample = buildNotificationPlan({
+    weather: last.weather, city: last.city, prefs: { morning: true, rain: false },
+  })[0];
+  if (!sample) return { ok: false, reason: 'nodata' };
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CHANNEL, {
+      name: 'Meteo', importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  }
+  await Notifications.scheduleNotificationAsync({
+    content: { title: `Prova · ${sample.title}`, body: sample.body },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: 3,
+      channelId: CHANNEL,
+    },
+  });
+  // La notifica di prova è anch'essa in coda: non va contata.
+  const pending = await Notifications.getAllScheduledNotificationsAsync();
+  return { ok: true, pending: Math.max(0, pending.length - 1) };
+}
+
 /** Salva le scelte. Ritorna false se il sistema ha negato il permesso. */
 export async function saveNotificationPrefs(prefs) {
   const active = prefs.morning || prefs.rain;

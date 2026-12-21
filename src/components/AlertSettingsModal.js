@@ -13,7 +13,7 @@ import {
   saveAlertsEnabled,
   getDefaultThresholds,
 } from '../services/weatherAlerts';
-import { loadNotificationPrefs, saveNotificationPrefs } from '../services/notifications';
+import { loadNotificationPrefs, saveNotificationPrefs, sendTestNotification } from '../services/notifications';
 
 const NOTIFICATION_OPTIONS = [
   { key: 'morning', label: 'Riepilogo del mattino', sub: 'Alle 7:00: minima, massima e pioggia, come media delle fonti' },
@@ -44,10 +44,30 @@ export default function AlertSettingsModal({ visible, onClose, onSave }) {
   const [loaded, setLoaded]         = useState(false);
   const [notif, setNotif]           = useState({ morning: false, rain: false });
   const [notifDenied, setNotifDenied] = useState(false);
+  const [testMsg, setTestMsg]       = useState('');
 
   useEffect(() => {
-    if (visible) loadNotificationPrefs().then(setNotif);
+    if (visible) {
+      loadNotificationPrefs().then(setNotif);
+      setTestMsg('');
+    }
   }, [visible]);
+
+  const handleTest = async () => {
+    try {
+      const r = await sendTestNotification();
+      if (r.ok) {
+        setTestMsg(`Notifica di prova in arrivo tra pochi secondi. In coda: ${r.pending}.`);
+      } else if (r.reason === 'denied') {
+        setTestMsg('Notifiche non consentite: attivale nelle Impostazioni del telefono.');
+      } else {
+        setTestMsg('Dati non ancora pronti: torna alla Home, aspetta il caricamento e riprova.');
+      }
+    } catch (e) {
+      logError('notifications:test', e, '', { skipSentry: true });
+      setTestMsg('Non sono riuscito a inviare la prova.');
+    }
+  };
 
   // Si applica subito: l'attivazione può richiedere il permesso di sistema.
   const toggleNotif = async (key, value) => {
@@ -146,6 +166,17 @@ export default function AlertSettingsModal({ visible, onClose, onSave }) {
                 ? 'Notifiche non consentite: attivale nelle Impostazioni del telefono.'
                 : "Valgono per l'ultima località aperta, salvata solo sul telefono. Ad app chiusa l'aggiornamento dipende dal sistema e l'orario non è garantito."}
             </Text>
+
+            <TouchableOpacity
+              style={[styles.resetBtn, { alignSelf: 'flex-start', marginBottom: 8 }]}
+              onPress={handleTest}
+              accessibilityRole="button"
+              accessibilityLabel="Prova notifica"
+            >
+              <MaterialCommunityIcons name="bell-ring-outline" size={16} color={c.textMuted} />
+              <Text style={styles.resetText}>Prova notifica</Text>
+            </TouchableOpacity>
+            {testMsg ? <Text style={[styles.toggleSub, { marginBottom: 16 }]}>{testMsg}</Text> : null}
 
             {/* Toggle globale */}
             <View style={styles.toggleRow}>
